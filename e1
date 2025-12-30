@@ -1,10 +1,20 @@
 gg.clearResults()
-local v1={}
+local v1,pr={},{}
 gg.searchNumber(('-32767~32767;')..('-32767~~32767;'):rep(4)..('-32767~32767;'):rep(5)..'-32767~32767::41',4,false,2^29,base+0x370000,base+0x3A0000)
+table.insert(pr,gg.getResults(gg.getResultsCount()))
 gg.refineNumber("-32767~~32767",4)
 local res=gg.getResults(gg.getResultsCount())
+gg.clearResults()
 if (#res <= 0) or (#res >= 5) then
-  x.r('ms9','evo')
+  local P = (function(t)
+    gg.alert('検索出来ませんでした。\nこちらの数字をスクショまたは\n文字でDiscordに送ってください。\n'..pr0..'')
+    x.e()
+  end)
+  if #pr[1]<=0 then P('0') end
+  gg.loadResults(pr[1])
+  gg.refineNumber("-32767~32767",4)
+  table.insert(pr,gg.getResults(gg.getResultsCount()))
+  if #pr[1]<=0 then P(#pr[1]..' , '..#pr[2]) end
 end
 table.insert(v1,res[1].address+0x10)
 gg.clearResults()
