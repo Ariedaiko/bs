@@ -5,4 +5,4 @@ gg.clearResults()
 if #res <= 0 then
   x.r('ms4','b[24]')
 end
-return gg.getValues({{address=res[#res].address+0x94,flags=4}})[1]
+return gg.getValues({{address=res[#res].address+0x98,flags=4}})[1]
