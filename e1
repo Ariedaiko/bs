@@ -1,13 +1,13 @@
 gg.clearResults()
 local v1,pr={},{}
-gg.searchNumber(('-32767~32767;')..('-32767~~32767;'):rep(4)..('-32767~32767;'):rep(5)..'-32767~32767::41',4,false,2^29,base+0x370000,base+0x3A0000)
+gg.searchNumber(('-32767~32767;')..('-32767~~32767;'):rep(4)..('-32767~32767;'):rep(5)..'-32767~32767::41',4,false,2^29,base+0x3D0000,base+0x420000)
 table.insert(pr,gg.getResults(gg.getResultsCount()))
 gg.refineNumber("-32767~~32767",4)
 local res=gg.getResults(gg.getResultsCount())
 gg.clearResults()
 if (#res <= 0) or (#res >= 5) then
   local P = (function(t)
-    gg.alert('検索出来ませんでした。\nこちらの数字をスクショまたは\n文字でDiscordに送ってください。\n'.. t ..'')
+    gg.alert('検索出来ませんでした。\nこちらの数字をスクショまたは\n文字でDiscordに送ってください。\n'.. #res ..'')
     x.e()
   end)
   if #pr[1]<=0 then P('0') end
@@ -18,36 +18,14 @@ if (#res <= 0) or (#res >= 5) then
 end
 table.insert(v1,res[1].address+0x10)
 gg.clearResults()
-v1[2] = gg.makeRequest('https://battlecats-db.com/unit/frm_4.html').content
-local count = 0
-for line in v1[2]:gmatch("([^\n]+)") do
-  count = count + 1
-  if count == 30 then
-    v1[2] = line
-    break
-  end
-end
-v1[3] = gg.makeRequest('https://battlecats-db.com/unit/frm_3.html').content
-local count = 0
-for line in v1[3]:gmatch("([^\n]+)") do
-  count = count + 1
-  if count == 30 then
-    v1[3] = line
-    break
-  end
-end
+v1[2] = gg.makeRequest('https://battlecats-db.com/unit/list/form/4.html').content
+v1[3] = gg.makeRequest('https://battlecats-db.com/unit/list/form/3.html').content
 v1[4]={}
-local v2 = gg.makeRequest('https://battlecats-db.com/unit/r_all.html').content
-local count = 0
-for line in v2:gmatch("([^\n]+)") do
-  count = count + 1
-  if count == 35 then
-    v2=line
-    break
-  end
-end
+local v2 = gg.makeRequest('https://battlecats-db.com/unit/list/all.html').content
 local v0={}
-for a in v2:gmatch("u([0-9]+)%-([0-9]+).png") do
-  a=tonumber(a);v0[a]=(v0[a]or 0)+1;v1[4][a]={address=char[3][1].address+(a-1)*0x4,flags=4,value=v0[a]-1}
+for a in v2:gmatch('data%-list%-number="([0-9]+)"') do
+  a=tonumber(a)+1
+  v0[a]=(v0[a]or 0)+1
+  v1[4][a]={address=char[3][1].address+(a-1)*0x4,flags=4,value=v0[a]-1}
 end
 return {v1[1],v1[2],v1[3],v1[4]}
