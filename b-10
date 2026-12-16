@@ -1,4 +1,4 @@
-gg.searchNumber(('-1;'):rep(10)..'0~256;0::125',4,false,2^29,base+0x3E0000,base+0x420000)
+gg.searchNumber(('-1;'):rep(10)..'0~256;0::125',4,false,2^29,base+0x440000,base+0x500000)
 gg.refineNumber('-1;0~256;0::9',4)
 gg.refineNumber('-1',4)
 local res = gg.getResults(gg.getResultsCount())
