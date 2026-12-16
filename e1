@@ -21,10 +21,10 @@ gg.clearResults()
 v1[2] = gg.makeRequest('https://battlecats-db.com/unit/list/form/4.html').content
 v1[3] = gg.makeRequest('https://battlecats-db.com/unit/list/form/3.html').content
 v1[4]={}
-local v2 = gg.makeRequest('https://battlecats-db.com/unit/list/all.html').content
+local v2 = gg.makeRequest('https://battlecats-db.com/unit/list/form/highest.html').content
 local v0={}
-for a in v2:gmatch('data%-list%-number="([0-9]+)"') do
-  a=tonumber(a)+1
+for a in v2:gmatch('%.html#form([0-9]+)" aria') do
+  a=tonumber(a)
   v0[a]=(v0[a]or 0)+1
   v1[4][a]={address=char[3][1].address+(a-1)*0x4,flags=4,value=v0[a]-1}
 end
