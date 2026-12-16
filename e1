@@ -7,7 +7,7 @@ local res=gg.getResults(gg.getResultsCount())
 gg.clearResults()
 if (#res <= 0) or (#res >= 5) then
   local P = (function(t)
-    gg.alert('検索出来ませんでした。\nこちらの数字をスクショまたは\n文字でDiscordに送ってください。\n'.. #res ..'')
+    gg.alert('検索出来ませんでした。\nこちらの数字をスクショまたは\n文字でDiscordに送ってください。\n'.. t ..'')
     x.e()
   end)
   if #pr[1]<=0 then P('0') end
